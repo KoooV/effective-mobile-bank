@@ -15,6 +15,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.UUID;
+
 import kov.effectivemobilebank.model.enums.CardStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -23,22 +25,24 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+import org.hibernate.annotations.UuidGenerator;
 
 @Entity
-@Table(name = "cards")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@ToString(exclude = "user")
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
+
+@Table(name = "cards")
 public class Card extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @UuidGenerator(style = UuidGenerator.Style.TIME)
+    @GeneratedValue
     @EqualsAndHashCode.Include
-    private Long id;
+    @Id
+    private UUID id;
 
     @NotNull
     @Column(name = "encrypted_number", nullable = false, length = 512)

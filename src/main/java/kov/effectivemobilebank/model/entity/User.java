@@ -8,7 +8,6 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
@@ -16,28 +15,26 @@ import jakarta.persistence.Table;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
-
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import kov.effectivemobilebank.model.enums.UserRole;
+import kov.effectivemobilebank.model.enums.UserStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 import org.hibernate.annotations.UuidGenerator;
 
 @Entity
-@Table(name = "users")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@ToString(exclude = "cards")
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
+
+@Table(name = "users")
 public class User extends BaseEntity {
 
     @UuidGenerator(style = UuidGenerator.Style.TIME)
@@ -53,6 +50,10 @@ public class User extends BaseEntity {
     @Size(min = 60, max = 255)
     @Column(name = "password", nullable = false)
     private String password;
+
+    @Column(name = "status", nullable = false)
+    @Enumerated(EnumType.STRING)
+    private UserStatus status;
 
     @Builder.Default
     @ElementCollection(fetch = FetchType.EAGER)
