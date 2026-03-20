@@ -1,4 +1,4 @@
-package kov.effectivemobilebank.dto;
+package kov.effectivemobilebank.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

@@ -1,9 +1,9 @@
 package kov.effectivemobilebank.service;
 
-import kov.effectivemobilebank.dto.TransferRequest;
+import kov.effectivemobilebank.dto.request.TransactionRequest;
 import org.springframework.security.core.userdetails.UserDetails;
 
 public interface TransactionService {
-    void transfer(TransferRequest request, UserDetails userDetails);
+    void transfer(TransactionRequest request, UserDetails userDetails);
 }
 

@@ -1,27 +1,32 @@
 package kov.effectivemobilebank.controller;
 
+import jakarta.validation.Valid;
+import kov.effectivemobilebank.dto.request.CreateCardRequest;
+import kov.effectivemobilebank.dto.request.UpdateCardStatusRequest;
+import kov.effectivemobilebank.dto.response.CardResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
-@RestController("/api/v1/admin/cards")
+@PreAuthorize("hasRole('ADMIN')") // Только администраторы могут управлять картами
+@RestController
+@RequestMapping("/api/v1/admin/cards")
 public class AdminCardController {
     // Получение всех карт (с пагинацией и опциональным фильтром по userId)
     @GetMapping
-    public ResponseEntity<?> getAllCards() { return null; }
+    public ResponseEntity<Page<CardResponse>> getAllCards(Pageable pageable) { return null; }
 
     @PostMapping
-    public ResponseEntity<?> createCard() { return null; }
+    public ResponseEntity<CardResponse> createCard(@Valid @RequestBody CreateCardRequest request) { return null; }
 
-    @PatchMapping("/{id}/block")
-    public ResponseEntity<?> blockCard(@PathVariable UUID id) { return null; }
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<CardResponse> updateCardStatus(@PathVariable UUID id, @Valid @RequestBody UpdateCardStatusRequest request) { return null; }
 
-    @PatchMapping("/{id}/activate")
-    public ResponseEntity<?> activateCard(@PathVariable UUID id) { return null; }
-
-    // Добавлено удаление (из ТЗ)
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteCard(@PathVariable UUID id) { return null; }
+    public ResponseEntity<Void> deleteCard(@PathVariable UUID id) { return null; }
 
 }

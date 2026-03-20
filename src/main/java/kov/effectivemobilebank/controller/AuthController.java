@@ -1,14 +1,13 @@
 package kov.effectivemobilebank.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import kov.effectivemobilebank.dto.JwtResponse;
-import kov.effectivemobilebank.dto.LoginRequest;
-import kov.effectivemobilebank.dto.RegisterRequest;
+import kov.effectivemobilebank.dto.response.JwtResponse;
+import kov.effectivemobilebank.dto.request.LoginRequest;
+import kov.effectivemobilebank.dto.request.RegisterRequest;
+import kov.effectivemobilebank.dto.request.TokenRefreshRequest;
 import kov.effectivemobilebank.service.AuthService;
 import lombok.RequiredArgsConstructor;
-import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -38,9 +37,8 @@ public class AuthController {
     }
 
     @PostMapping("/refresh")
-    public ResponseEntity<JwtResponse> refresh(@RequestHeader("Authorization") String authorizationHeader) {
-        String refreshToken = authService.extractBearerToken(authorizationHeader);
-        return ResponseEntity.ok(authService.refreshToken(refreshToken));
+    public ResponseEntity<JwtResponse> refresh(@Valid @RequestBody TokenRefreshRequest request) {
+        return ResponseEntity.ok(authService.refreshToken(request.refreshToken()));
     }
 
 

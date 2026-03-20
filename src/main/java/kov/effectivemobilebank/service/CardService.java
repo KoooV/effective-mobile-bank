@@ -1,15 +1,17 @@
 package kov.effectivemobilebank.service;
 
-import kov.effectivemobilebank.dto.CardResponseDTO;
-import kov.effectivemobilebank.dto.CreateCardRequest;
+import kov.effectivemobilebank.dto.response.CardResponse;
+import kov.effectivemobilebank.dto.request.CreateCardRequest;
 import kov.effectivemobilebank.model.enums.CardStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.userdetails.UserDetails;
 
-public interface CardService {
-    Page<CardResponseDTO> getAllCards(Pageable pageable, CardStatus status, UserDetails userDetails);
-    CardResponseDTO createCard(CreateCardRequest createCardRequest);
-    CardResponseDTO updateCardStatus(Long cardId, CardStatus status, UserDetails userDetails);
-}
+import java.util.UUID;
 
+public interface CardService {
+    Page<CardResponse> getAllCards(Pageable pageable, CardStatus status, UserDetails userDetails);
+    CardResponse createCard(CreateCardRequest createCardRequest);
+    CardResponse getCard(UUID id, UserDetails userDetails);
+    CardResponse updateCardStatus(UUID cardId, CardStatus status, UserDetails userDetails);
+}

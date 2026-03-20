@@ -1,9 +1,9 @@
 package kov.effectivemobilebank.service;
 
-import jakarta.validation.Valid;
-import kov.effectivemobilebank.dto.JwtResponse;
-import kov.effectivemobilebank.dto.LoginRequest;
-import kov.effectivemobilebank.dto.RegisterRequest;
+import kov.effectivemobilebank.dto.response.JwtResponse;
+import kov.effectivemobilebank.dto.request.LoginRequest;
+import kov.effectivemobilebank.dto.request.RegisterRequest;
+import kov.effectivemobilebank.dto.request.TokenRefreshRequest;
 
 public interface AuthService {
     JwtResponse login(LoginRequest loginRequest);
@@ -16,4 +16,3 @@ public interface AuthService {
 
     JwtResponse refreshToken(String refreshToken);
 }
-
