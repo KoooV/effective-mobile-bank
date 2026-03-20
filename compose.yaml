@@ -1,9 +1,31 @@
 services:
-  postgres:
-    image: 'postgres:latest'
+  db:
+    image: postgres:15-alpine
+    restart: always
     environment:
-      - 'POSTGRES_DB=mydatabase'
-      - 'POSTGRES_PASSWORD=secret'
-      - 'POSTGRES_USER=myuser'
+      POSTGRES_DB: effective_mobile_bank
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
     ports:
-      - '5432'
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+  app:
+    build: .
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/effective_mobile_bank
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: password
+      # Используем файловые пути, смонтированные через volume
+      AUTH_PRIVATE_KEY_PATH: file:/app/certs/private.pem
+      AUTH_PUBLIC_KEY_PATH: file:/app/certs/public.pem
+    volumes:
+      # Монтируем локальную папку certs в контейнер
+      - ./certs:/app/certs:ro
+    depends_on:
+      - db
+volumes:
+  db_data:
