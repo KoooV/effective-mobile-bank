@@ -2,5 +2,9 @@ package kov.effectivemobilebank.model.enums;
 
 public enum Role {
     ADMIN,
-    USER
+    USER;
+
+    public String getAuthority() {
+        return ("ROLE_" + name());
+    }
 }

@@ -15,6 +15,9 @@ import jakarta.persistence.Table;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import kov.effectivemobilebank.model.enums.Role;
 import kov.effectivemobilebank.model.enums.UserRole;
@@ -45,13 +48,20 @@ public class User extends BaseEntity {
     @Column(updatable = false, nullable = false)
     private UUID id;
 
-    @Column(name = "username", nullable = false, unique = true, length = 100)
+    @NotBlank
+    @Column(name = "username", nullable = false, unique = true, length = 50)
     private String username;
+
+    @NotBlank
+    @Email
+    @Column(name = "email", nullable = false, unique = true, length = 255)
+    private String email;
 
     @Column(name = "role", nullable = false)
     @Enumerated(EnumType.STRING)
     private Role role;
 
+    @NotBlank
     @Size(min = 60, max = 255)
     @Column(name = "password", nullable = false)
     private String password;
