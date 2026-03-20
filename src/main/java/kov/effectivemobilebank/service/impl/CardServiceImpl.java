@@ -25,7 +25,8 @@ public class CardServiceImpl implements CardService {
 
     @Override
     public Page<CardResponse> getAllCards(Pageable pageable, CardStatus status, UserDetails userDetails) {
-        return null;
+
+    return null;
     }
 
     @Override

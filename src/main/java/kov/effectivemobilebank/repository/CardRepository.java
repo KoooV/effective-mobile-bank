@@ -17,3 +17,4 @@ public interface CardRepository extends JpaRepository<Card, UUID>, JpaSpecificat
 
     Page<Card> findAllByStatusAndUserId(CardStatus status, UUID userId, Pageable pageable);
 }
+

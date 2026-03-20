@@ -16,6 +16,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import jakarta.validation.constraints.Size;
+import kov.effectivemobilebank.model.enums.Role;
 import kov.effectivemobilebank.model.enums.UserRole;
 import kov.effectivemobilebank.model.enums.UserStatus;
 import lombok.AllArgsConstructor;
@@ -46,6 +47,10 @@ public class User extends BaseEntity {
 
     @Column(name = "username", nullable = false, unique = true, length = 100)
     private String username;
+
+    @Column(name = "role", nullable = false)
+    @Enumerated(EnumType.STRING)
+    private Role role;
 
     @Size(min = 60, max = 255)
     @Column(name = "password", nullable = false)

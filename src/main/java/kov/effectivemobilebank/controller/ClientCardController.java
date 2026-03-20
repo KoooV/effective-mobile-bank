@@ -35,5 +35,5 @@ public class ClientCardController {
 
     // Запрос на блокировку
     @PostMapping("/{id}/block-request")
-    public ResponseEntity<Void> requestCardBlock(@PathVariable UUID id) { return null; }
+    public ResponseEntity<Void> requestCardBlock(@PathVariable UUID id, @AuthenticationPrincipal UserDetails userDetails) { return null; }
 }
