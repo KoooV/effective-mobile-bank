@@ -32,7 +32,6 @@ import org.hibernate.annotations.UuidGenerator;
 @AllArgsConstructor
 @Builder
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-
 @Table(name = "cards")
 public class Card extends BaseEntity {
 

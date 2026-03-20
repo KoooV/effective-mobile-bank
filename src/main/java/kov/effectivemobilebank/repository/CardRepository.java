@@ -15,6 +15,7 @@ public interface CardRepository extends JpaRepository<Card, UUID>, JpaSpecificat
 
     Optional<Card> findByMaskedNumber(String maskedNumber);
 
+    Page<Card> findAllByStatus(CardStatus status, Pageable pageable);
+
     Page<Card> findAllByStatusAndUserId(CardStatus status, UUID userId, Pageable pageable);
 }
-
